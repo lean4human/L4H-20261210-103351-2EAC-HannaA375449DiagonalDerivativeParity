@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that there exists a normalized formal power series $A(x)\\in\\mathbb{Q}[[x]]$ satisfying the equation below.",
+      "id": "existence",
+      "lean_fragment": "(∃ A : PowerSeries ℚ, hannaA375449IsGF A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A normalized series has $A(0)=0$.",
+      "id": "normalization",
+      "lean_fragment": "def hannaA375449IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$, impose\n$$\n[x^n]\\frac{xA'(x)}{1-nA(x)}=n^{n+1}\\qquad(n\\ge 1).\n$$",
+      "id": "diagonal_equation",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n      coeff n (X * derivative (R := ℚ) A * (1 - C (n : ℚ) * A)⁻¹) = (n : ℚ) ^ (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $A(x)$ and every natural number $n>1$, show that $a(n)=[x^n]A(x)$ is an integer",
+      "id": "integrality",
+      "lean_fragment": "∀ A : PowerSeries ℚ, hannaA375449IsGF A → ∀ n : ℕ, 1 < n →\n      ∃ m : ℤ, coeff n A = (m : ℚ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad\n\\exists k\\in\\mathbb{N},\\ k>1\\ \\text{and}\\ (n=2^k-2\\ \\text{or}\\ n=2^k-1).\n$$",
+      "id": "parity",
+      "lean_fragment": "(Odd m ↔ ∃ k : ℕ, 1 < k ∧ (n = 2 ^ k - 2 ∨ n = 2 ^ k - 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-031237fb80882e0d1ea84d15aab44555086bd398",
+  "reading": {
+    "en": {
+      "contribution": "The target requires existence of a normalized rational series, integer coefficients in the specified range for every solution, and an exact parity equivalence. The definition explicitly uses the formal derivative and the inverse of a series with constant term one.",
+      "credit": "Paul D. Hanna is credited for the generating-function entry and parity conjecture in OEIS A375449. The fixed TrureTuring declaration result supplies a later Lean proof of both conjuncts.",
+      "motivation": "The entry defines a series by the diagonal coefficients of formal quotients that vary with the degree. Hanna's conjecture identifies exactly which coefficients in degrees greater than one are odd.",
+      "statement": "Show that there exists a normalized formal power series $A(x)\\in\\mathbb{Q}[[x]]$ satisfying the equation below. For every such $A(x)$ and every natural number $n>1$, show that $a(n)=[x^n]A(x)$ is an integer and that\n$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad\n\\exists k\\in\\mathbb{N},\\ k>1\\ \\text{and}\\ (n=2^k-2\\ \\text{or}\\ n=2^k-1).\n$$",
+      "title": "Hanna’s diagonal derivative parity conjecture (OEIS A375449)"
+    },
+    "zh": {
+      "contribution": "形式化目标要求存在满足归一化方程的有理系数形式幂级数，并要求每个这样的解在指定次数上具有整数系数，且满足奇偶性的双向等价。",
+      "credit": "生成函数条目及奇偶性猜想归于 OEIS A375449 的作者 Paul D. Hanna。后续完整 Lean 证明引用 TrureTuring 固定提交中的 result 声明。",
+      "motivation": "这个生成函数由随次数变化的一族形式商的对角系数定义。Hanna 的猜想刻画次数大于一时哪些系数为奇数。",
+      "statement": "证明存在满足下述方程的归一化形式幂级数 $A(x)\\in\\mathbb{Q}[[x]]$。证明对每个这样的 $A(x)$ 和每个自然数 $n>1$，$a(n)=[x^n]A(x)$ 都是整数，且\n$$\na(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad\n\\exists k\\in\\mathbb{N},\\ k>1\\ \\text{且}\\ (n=2^k-2\\ \\text{或}\\ n=2^k-1).\n$$",
+      "title": "Hanna 的对角导数奇偶性猜想（OEIS A375449）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-103351-2EAC-HannaA375449DiagonalDerivativeParity",
+  "review_scope": {
+    "boundary_cases": "The generating equation includes n equal to one and the parity clause begins at n equal to two. Normalization sets the degree-zero coefficient. The first exponent k equal to two gives n equal to two or three.",
+    "correspondence": {
+      "conclusion": "A solution exists. For every solution and every natural n greater than one, the coefficient is an integer and is odd exactly when some natural k greater than one gives n equal to two to the k minus two or minus one.",
+      "correspondence": "The two conjuncts of wishpool_target_prop formalize existence and the universal assertion. The coefficient equality with the rational cast of an integer witness supplies a precise meaning for the source's integer parity claim.",
+      "definitions": "A is a formal power series over the rationals, a(n) is its degree-n coefficient, and the quotient uses the formal derivative and the inverse of a denominator of constant term one.",
+      "hypotheses": "A has zero constant coefficient and solves the A375449 equation in every positive degree, with forcing exponent n plus one. The parity and integrality clauses apply to natural n greater than one.",
+      "reviewer": "site-review-aR6cJM4uPYlX-xHwxd7nF39HMByxisSlBW-64X5OnSc",
+      "scope": "The target records the parity conjecture in A375449 COMMENTS paragraph one. The generating equation and normalization come from the title and EXAMPLE. The source's comparison identity, Kotesovec asymptotic and A375452 sibling concern separately stated claims.",
+      "source_statement": "OEIS A375449 states “Conjecture: for n > 1, a(n) is odd iff n is of the form 2^k-2 or 2^k-1 for some k > 1.” The entry title gives the coefficient equation and EXAMPLE gives the normalized series."
+    },
+    "dependencies": "The target imports Mathlib for rational formal power series, the derivative, formal inverse, coefficients and integer Odd. The later proof citation imports the pinned TrureTuring declaration.",
+    "domains": "Series and their coefficients lie in PowerSeries over the rationals and the rationals respectively. Indices n and k are natural numbers and the coefficient witness m is an integer.",
+    "nonvacuity": "The explicit existential conjunct supplies a normalized series for the later universal claim. The two parity families are populated starting with n equal to two and three.",
+    "preparer": "site-publication-031237fb80882e0d1ea84d15aab44555086bd398",
+    "reviewer": "site-review-aR6cJM4uPYlX-xHwxd7nF39HMByxisSlBW-64X5OnSc",
+    "source_sha256": "22f5ba95fed7cbb8e581385df93a34e44194402474d65ea03b761cef3d6e0942",
+    "target_digest": "d44411cda7e1ad82f603460fbab1e980f6dbbac26df9a7d0137e217e70d59f77"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "COMMENTS, first paragraph, “Conjecture: for n > 1, a(n) is odd iff …”. The sequence title gives the coefficient equation, and the first EXAMPLE line gives the normalization.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna’s OEIS entry gives the generating function and states the parity conjecture. The cited TrureTuring declaration proves the existence and parity claim at the fixed revision.",
+    "revision": "031237fb80882e0d1ea84d15aab44555086bd398",
+    "sha256": "22f5ba95fed7cbb8e581385df93a34e44194402474d65ea03b761cef3d6e0942"
+  },
+  "source_digest": "22f5ba95fed7cbb8e581385df93a34e44194402474d65ea03b761cef3d6e0942",
+  "sources": {
+    "README.md": {
+      "sha256": "22f5ba95fed7cbb8e581385df93a34e44194402474d65ea03b761cef3d6e0942"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- Hanna's normalized generating function for OEIS A375449. -/\ndef hannaA375449IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧\n    ∀ n : ℕ, 1 ≤ n →\n      coeff n (X * derivative (R := ℚ) A * (1 - C (n : ℚ) * A)⁻¹) = (n : ℚ) ^ (n + 1)\n\n/-- Existence and the parity classification in OEIS A375449, COMMENTS paragraph one. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, hannaA375449IsGF A) ∧\n    ∀ A : PowerSeries ℚ, hannaA375449IsGF A → ∀ n : ℕ, 1 < n →\n      ∃ m : ℤ, coeff n A = (m : ℚ) ∧\n        (Odd m ↔ ∃ k : ℕ, 1 < k ∧ (n = 2 ^ k - 2 ∨ n = 2 ^ k - 1))\n",
+    "state": "preparing",
+    "target_digest": "d44411cda7e1ad82f603460fbab1e980f6dbbac26df9a7d0137e217e70d59f77"
+  },
+  "target_id": "proposition"
+}
