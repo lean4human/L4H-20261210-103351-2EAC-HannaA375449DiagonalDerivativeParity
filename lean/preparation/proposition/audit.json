@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The required equation starts at degree one. The value at degree zero is fixed separately by normalization.",
+      "clause": "existence",
+      "conclusion": "The first conjunct of wishpool_target_prop asserts at least one normalized solution to the full coefficient equation.",
+      "definitions": "A solution means a PowerSeries over the rationals satisfying both conjuncts of hannaA375449IsGF.",
+      "dependencies": "The coefficient and inverse operations are those of formal power series over the rationals as imported from Mathlib.",
+      "hypotheses": "The existence claim takes no external input. Its witness must have constant term zero and satisfy every positive-degree diagonal equation.",
+      "nonvacuity": "This standalone proposition requires a witness even if no series were known before the theorem, so the universal conclusion cannot pass vacuously.",
+      "quantifiers": "The leading existential binds a rational formal series and precedes the separate universal assertion about all solutions.",
+      "scope_and_credit": "The OEIS entry presupposes a generating function and lists its first terms. The frozen target states that presupposition as an explicit proof obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is set by normalization. The degree-one equation and the OEIS example both give a first coefficient of one.",
+      "clause": "normalization",
+      "conclusion": "The defining predicate conjoins the normalization with the equations, allowing the same assumption to control each inverse.",
+      "definitions": "Evaluating a formal series at zero reads its constant coefficient, which Lean writes as constantCoeff A.",
+      "dependencies": "Mathlib's constantCoeff, scalar-series embedding C and power-series inverse express the normalization and the unit-denominator condition.",
+      "hypotheses": "A is a rational formal power series. Its zero constant term makes the constant coefficient of 1 minus n times A equal to one.",
+      "nonvacuity": "The denominator is a unit for every positive index under this normalization, so the formal quotient is defined throughout the relevant domain.",
+      "quantifiers": "The zero constant coefficient is required of the existential witness and of every series considered in the coefficient conclusion.",
+      "scope_and_credit": "The zero constant term comes from Hanna's displayed series in EXAMPLE, HTML line 259. The source OFFSET field starts the listed sequence at one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one the forcing value is one. The normalization provides the only separate condition at degree zero.",
+      "clause": "diagonal_equation",
+      "conclusion": "The extracted coefficient equals the rational cast of n raised to the natural exponent n plus one.",
+      "definitions": "The factor X times the formal derivative is the numerator, C embeds n as a constant series, and coeff n extracts the required diagonal entry.",
+      "dependencies": "Mathlib supplies the derivative over the rationals, the formal inverse, the degree extractor and the natural power operation.",
+      "hypotheses": "The condition applies to A with zero constant coefficient, so the denominator has constant term one in the rational power series ring.",
+      "nonvacuity": "Every positive index defines a legitimate formal quotient. The source table displays diagonal entries one, eight and eighty-one at the first three indices.",
+      "quantifiers": "For each natural index n at least one, the same n selects the coefficient, multiplies A in the denominator, and fixes the exponent n plus one.",
+      "scope_and_credit": "This is the equation in the A375449 title, HTML line 131. The related A375452 entry defines a different series with forcing term n to the power n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integral-witness clause begins at degree two. The source lists a(2) as three and gives degree one separately in the defining series.",
+      "clause": "integrality",
+      "conclusion": "For each eligible coefficient the target supplies an integer m whose rational image is that coefficient, permitting integer parity to be tested.",
+      "definitions": "The coefficient of x to the power n is coeff n A. The equation with the rational cast of m makes integral membership explicit.",
+      "dependencies": "The canonical embedding of the integers into the rationals is injective, so the witness identifies a single integer for each coefficient.",
+      "hypotheses": "The hypotheses are the full normalized generating-function predicate and the strict lower bound on n. Integrality is a conclusion.",
+      "nonvacuity": "The existence conjunct supplies a normalized input and the strict range contains n equal to two, so this obligation applies to actual coefficients.",
+      "quantifiers": "The quantifiers range over every solution A and every natural n greater than one. The integer witness m may depend on both A and n.",
+      "scope_and_credit": "The source parity question is phrased for an integer sequence. The frozen target makes the integer interpretation explicit over rational series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first permitted exponent is two, giving degrees two and three. For k greater than one the two subtractions agree with integer subtraction.",
+      "clause": "parity",
+      "conclusion": "The equivalence preserves both directions and the disjunction. An odd coefficient yields a witness k, and either index form yields an odd coefficient.",
+      "definitions": "Odd m uses integer parity of the witness for a(n). The two support families are natural powers of two with subtraction by two and by one.",
+      "dependencies": "The clause uses Mathlib's Odd predicate on integers and natural exponentiation. It uses the same integer witness as the preceding equality.",
+      "hypotheses": "The solution predicate and strict lower bound on n remain in scope. The strict lower bound on the exponent is part of the support condition.",
+      "nonvacuity": "The source terms give odd examples at n equal to two and three and an even example at four. The target asserts the classification at every eligible index.",
+      "quantifiers": "For every normalized solution and every natural n greater than one, the right-hand side asks for some natural k greater than one.",
+      "scope_and_credit": "This matches Hanna's A375449 COMMENTS paragraph one, HTML line 200. TrureTuring's fixed result is credited as a later complete formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f85e2fbb0669327a4f4a199df923917318f89aa05366329e8c9e5d978a1a43b6",
+  "repository": "lean4human/L4H-20261210-103351-2EAC-HannaA375449DiagonalDerivativeParity",
+  "reviewer_operation": "site-review-aR6cJM4uPYlX-xHwxd7nF39HMByxisSlBW-64X5OnSc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review accounts for the full first COMMENTS paragraph of A375449 together with its referenced generating function. The title fixes the all-positive-degree diagonal equation and EXAMPLE fixes the zero constant term. The frozen README and Lean target include a normalized solution, an integer coefficient witness for every solution and every n greater than one, and both directions of the stated parity classification with the same two support families and exponent bound. The two added proof obligations make explicit the existence and integrality presupposed by the OEIS sequence. A375452 and the separate asymptotic assertions have their own source coordinates.",
+  "source_digest": "22f5ba95fed7cbb8e581385df93a34e44194402474d65ea03b761cef3d6e0942",
+  "target_id": "proposition"
+}
