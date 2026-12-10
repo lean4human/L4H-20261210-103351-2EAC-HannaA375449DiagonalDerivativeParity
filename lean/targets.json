@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-103351-2EAC-HannaA375449DiagonalDerivativeParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that there exists a normalized formal power series $A(x)\\in\\mathbb{Q}[[x]]$ satisfying the equation below. For every such $A(x)$ and every natural number $n>1$, show that $a(n)=[x^n]A(x)$ is an integer and that\n$$\na(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad\n\\exists k\\in\\mathbb{N},\\ k>1\\ \\text{and}\\ (n=2^k-2\\ \\text{or}\\ n=2^k-1).\n$$",
+          "title": "Hanna’s diagonal derivative parity conjecture (OEIS A375449)",
+          "value": "The conjecture specifies which coefficients survive reduction modulo two for a generating function defined by taking the diagonal of a family of formal quotients."
+        },
+        "zh": {
+          "statement": "证明存在满足下述方程的归一化形式幂级数 $A(x)\\in\\mathbb{Q}[[x]]$。证明对每个这样的 $A(x)$ 和每个自然数 $n>1$，$a(n)=[x^n]A(x)$ 都是整数，且\n$$\na(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad\n\\exists k\\in\\mathbb{N},\\ k>1\\ \\text{且}\\ (n=2^k-2\\ \\text{或}\\ n=2^k-1).\n$$",
+          "title": "Hanna 的对角导数奇偶性猜想（OEIS A375449）",
+          "value": "这个生成函数由一族形式商的对角系数定义。该猜想刻画它约化到模二后哪些系数非零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "COMMENTS, first paragraph, “Conjecture: for n > 1, a(n) is odd iff …”. The sequence title gives the coefficient equation, and the first EXAMPLE line gives the normalization.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna’s OEIS entry gives the generating function and states the parity conjecture. The cited TrureTuring declaration proves the existence and parity claim at the fixed revision.",
+        "revision": "031237fb80882e0d1ea84d15aab44555086bd398",
+        "sha256": "22f5ba95fed7cbb8e581385df93a34e44194402474d65ea03b761cef3d6e0942"
+      },
+      "state": "preparing",
+      "target_digest": "d44411cda7e1ad82f603460fbab1e980f6dbbac26df9a7d0137e217e70d59f77"
+    }
+  }
 }
